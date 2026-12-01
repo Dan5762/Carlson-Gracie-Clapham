@@ -2443,7 +2443,9 @@ body.signup-page {
 	align-items: center;
 	gap: 8px;
 	padding: 12px 20px 12px 16px;
-	background-color: #25d366;
+	/* Darker than WhatsApp's #25d366: that green gives white text only
+	   1.98:1, well under the WCAG AA minimum of 4.5:1. This is 5.0:1. */
+	background-color: #0b8043;
 	color: #ffffff;
 	font-family: "Outfit", sans-serif;
 	font-weight: 600;
@@ -2492,5 +2494,285 @@ body.signup-page {
 	.whatsapp-fab:hover,
 	.whatsapp-fab:focus-visible {
 		transform: none;
+	}
+}
+
+/* ==========================================================================
+   HEAD COACH
+   ========================================================================== */
+
+.coach-header {
+	margin-bottom: 36px;
+}
+
+.coach-name {
+	margin: 0 0 4px 0;
+	font-size: 30px;
+	font-weight: 700;
+	color: #000;
+	letter-spacing: -0.01em;
+}
+
+.coach-role {
+	margin: 0 0 18px 0;
+	font-size: 14px;
+	font-weight: 600;
+	color: rgb(174, 48, 54);
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	line-height: 1.5;
+}
+
+.coach-credentials {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0 0 8px 0;
+	padding: 0;
+	list-style: none;
+}
+
+.coach-credentials li {
+	font-size: 13px;
+	font-weight: 600;
+	color: #2d3748;
+	background: #f1f3f5;
+	border: 1px solid #e3e6e9;
+	border-radius: 100px;
+	padding: 6px 14px;
+	white-space: nowrap;
+}
+
+/* --- Three priorities --- */
+
+.coach-principles {
+	margin-top: 10px;
+}
+
+.coach-principles-title {
+	font-size: 20px;
+	font-weight: 700;
+	text-align: center;
+	color: #1a1a1a;
+	margin: 0 0 28px 0;
+}
+
+.coach-principles-grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 20px;
+}
+
+.coach-principle {
+	background: #ffffff;
+	border: 1px solid #e9ecef;
+	border-top: 3px solid rgb(174, 48, 54);
+	border-radius: 10px;
+	padding: 24px 22px;
+}
+
+.coach-principle-number {
+	display: block;
+	font-size: 13px;
+	font-weight: 700;
+	color: rgb(174, 48, 54);
+	letter-spacing: 0.08em;
+	margin-bottom: 10px;
+}
+
+.coach-principle-title {
+	font-size: 17px;
+	font-weight: 700;
+	color: #1a1a1a;
+	margin: 0 0 8px 0;
+}
+
+.coach-principle-text {
+	font-size: 15px;
+	line-height: 1.6;
+	color: #3c3c3c;
+	margin: 0;
+}
+
+/* --- Pull quote --- */
+
+.coach-quote {
+	margin: 32px auto 0;
+	max-width: 620px;
+	text-align: center;
+	padding: 0 20px;
+	border: 0;
+}
+
+.coach-quote p {
+	font-size: 21px;
+	line-height: 1.5;
+	font-style: italic;
+	color: #1a1a1a;
+	margin: 0 0 10px 0;
+}
+
+.coach-quote cite {
+	font-size: 14px;
+	font-style: normal;
+	font-weight: 600;
+	color: #6b7280;
+	letter-spacing: 0.04em;
+}
+
+/* --- Lineage (collapsible) --- */
+
+.lineage {
+	margin: 40px 0 60px;
+	border: 1px solid #e9ecef;
+	border-radius: 10px;
+	background: #fafbfc;
+}
+
+.lineage-summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 18px 22px;
+	cursor: pointer;
+	font-size: 16px;
+	font-weight: 600;
+	color: #1a1a1a;
+	list-style: none;
+	border-radius: 10px;
+}
+
+.lineage-summary::-webkit-details-marker {
+	display: none;
+}
+
+.lineage-summary:hover {
+	color: rgb(174, 48, 54);
+}
+
+.lineage-summary:focus-visible {
+	outline: 2px solid rgb(174, 48, 54);
+	outline-offset: 2px;
+}
+
+.lineage-icon {
+	flex-shrink: 0;
+	color: rgb(174, 48, 54);
+	transition: transform 0.25s ease;
+}
+
+.lineage[open] .lineage-icon {
+	transform: rotate(180deg);
+}
+
+.lineage-content {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 30px;
+	padding: 4px 22px 28px;
+}
+
+.lineage-title {
+	font-size: 13px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: rgb(174, 48, 54);
+	margin: 0 0 14px 0;
+}
+
+.lineage-list {
+	position: relative;
+	margin: 0;
+	padding: 0 0 0 20px;
+	list-style: none;
+}
+
+/* The connecting line, drawn from the centre of the first dot to the last. */
+.lineage-list::before {
+	content: "";
+	position: absolute;
+	left: 4px;
+	top: 16px;
+	bottom: 16px;
+	width: 1px;
+	background: #d9dde1;
+}
+
+.lineage-list li {
+	position: relative;
+	font-size: 15px;
+	color: #3c3c3c;
+	line-height: 1.4;
+	padding: 6px 0;
+}
+
+.lineage-list li::before {
+	content: "";
+	position: absolute;
+	left: -19px;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: #ffffff;
+	border: 1.5px solid #c9ced3;
+	box-sizing: border-box;
+}
+
+.lineage-current {
+	font-weight: 700;
+	color: #1a1a1a;
+}
+
+.lineage-list li.lineage-current::before {
+	background: rgb(174, 48, 54);
+	border-color: rgb(174, 48, 54);
+}
+
+/* --- Head coach responsive --- */
+
+@media (max-width: 1079px) {
+	.coach-principles-grid {
+		grid-template-columns: 1fr;
+		gap: 14px;
+	}
+
+	.coach-principle {
+		padding: 20px;
+	}
+
+	.coach-name {
+		font-size: 26px;
+	}
+
+	.coach-quote p {
+		font-size: 19px;
+	}
+
+	.lineage-content {
+		grid-template-columns: 1fr;
+		gap: 24px;
+	}
+
+	.coach-credentials li {
+		font-size: 12px;
+		padding: 5px 12px;
+	}
+
+	.coach-header {
+		margin-bottom: 28px;
+	}
+
+	.lineage {
+		margin-bottom: 40px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.lineage-icon {
+		transition: none;
 	}
 }
